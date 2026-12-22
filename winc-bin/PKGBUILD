@@ -1,0 +1,53 @@
+pkgname=winc-bin
+pkgver=0.3.1030
+pkgrel=1
+pkgdesc='Lightweight desktop code editor built with Rust and CPUI'
+arch=(
+  'x86_64'
+  'aarch64'
+)
+url='https://github.com/DEEIX-AI/Winc'
+license=(
+  'GPL-3.0-or-later'
+  'Apache-2.0'
+  'MIT'
+)
+depends=(
+  'fontconfig'
+  'glibc>=2.28'
+  'libgcc'
+  'libx11'
+  'libxcb'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libxrandr'
+  'ttf-font'
+  'wayland'
+)
+optdepends=(
+  'git: Git integration'
+  'openssh: SSH remote support'
+  'polkit: run commands with elevated privileges'
+  'poppler: PDF preview'
+  'xdg-desktop-portal: native file dialogs'
+  'xdg-utils: open links and directories in external applications'
+)
+provides=("winc=$pkgver")
+conflicts=('winc')
+options=(
+  '!strip'
+  '!debug'
+)
+
+_release="$url/releases/download/v$pkgver/winc-$pkgver-1"
+source_x86_64=("$_release-x86_64.pkg.tar.zst")
+source_aarch64=("$_release-aarch64.pkg.tar.zst")
+sha256sums_x86_64=('a760ab2a3c48cc41ef26f657c8a8bd2a43f4efa265f350e2b8116553f81c5e0b')
+sha256sums_aarch64=('a74cc41f3266cb86d3dde612fa0cf1aea7cb21e99d3d9c9f3ee44cdac0c1f2a3')
+
+package() {
+  cp -a usr "$pkgdir/"
+  mv "$pkgdir/usr/share/licenses/winc" "$pkgdir/usr/share/licenses/$pkgname"
+}
