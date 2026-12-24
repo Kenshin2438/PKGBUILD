@@ -1,0 +1,10 @@
+# makepkg working directories
+/src/
+/pkg/
+
+# Downloaded sources, packages, build outputs and logs
+/*.zip
+/*.pkg.tar*
+/*.src.tar*
+/*.part
+/*.log

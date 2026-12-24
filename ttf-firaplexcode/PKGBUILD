@@ -1,0 +1,19 @@
+pkgname=ttf-firaplexcode
+pkgver=1.2.0
+pkgrel=1
+pkgdesc='Merged programming font combining FiraCode Nerd Font and IBM Plex Mono'
+arch=('any')
+url='https://github.com/Kenshin2438/FiraPlexCode'
+license=(
+  'OFL-1.1'
+  'MIT'
+)
+source=("$url/releases/download/v$pkgver/FiraPlexCode-all-$pkgver.zip")
+sha256sums=('6b1db64170d20cf0f6ddaca3364c427e4381971955da0945cd281451e033a8a7')
+
+package() {
+  find "$srcdir" -type f -name '*.ttf' \
+    -exec install -Dm644 -t "$pkgdir/usr/share/fonts/$pkgname" {} +
+  install -Dm644 "$srcdir/LICENSES.md" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSES.md"
+}
